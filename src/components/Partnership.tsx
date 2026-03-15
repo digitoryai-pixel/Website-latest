@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import GlowCard from "./GlowCard";
 
 const differentiators = [
   {
@@ -27,6 +28,24 @@ const differentiators = [
   },
 ];
 
+const stagger = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 30 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
 export default function Partnership() {
   return (
     <section className="relative py-32">
@@ -40,6 +59,7 @@ export default function Partnership() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-3xl text-center"
         >
           <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#E8692A]">
@@ -48,7 +68,9 @@ export default function Partnership() {
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">
             We succeed only when
             <br />
-            <span className="text-gradient-orange">your restaurant runs itself.</span>
+            <span className="text-gradient-orange">
+              your restaurant runs itself.
+            </span>
           </h2>
           <p className="mt-6 text-lg text-white/40">
             Most companies sell you software and disappear. We stay, implement,
@@ -57,37 +79,37 @@ export default function Partnership() {
           </p>
         </motion.div>
 
-        {/* Cards */}
-        <div className="mt-20 grid gap-6 lg:grid-cols-3">
-          {differentiators.map((item, i) => (
-            <motion.div
-              key={item.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
-              className="group relative overflow-hidden rounded-2xl border border-white/[0.04] bg-white/[0.01] p-8 transition-all duration-500 hover:border-[#E8692A]/20 hover:bg-white/[0.02] lg:p-10"
-            >
-              {/* Hover glow */}
-              <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-[#E8692A]/0 transition-all duration-700 group-hover:bg-[#E8692A]/5" />
-
-              <span className="text-[11px] font-semibold text-[#E8692A]/40">
-                {item.number}
-              </span>
-              <h3 className="mt-4 text-xl font-bold text-white">
-                {item.title}
-              </h3>
-              <p className="mt-4 text-[15px] leading-relaxed text-white/40">
-                {item.description}
-              </p>
-              <div className="mt-6 rounded-lg bg-[#E8692A]/[0.04] px-4 py-2">
-                <span className="text-[13px] font-medium text-[#E8692A]/70">
-                  {item.highlight}
-                </span>
-              </div>
+        {/* Cards with GlowCard */}
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="mt-20 grid gap-6 lg:grid-cols-3"
+        >
+          {differentiators.map((card) => (
+            <motion.div key={card.number} variants={item}>
+              <GlowCard className="h-full">
+                <div className="p-8 lg:p-10">
+                  <span className="text-[11px] font-semibold text-[#E8692A]/40">
+                    {card.number}
+                  </span>
+                  <h3 className="mt-4 text-xl font-bold text-white">
+                    {card.title}
+                  </h3>
+                  <p className="mt-4 text-[15px] leading-relaxed text-white/40">
+                    {card.description}
+                  </p>
+                  <div className="mt-6 rounded-lg bg-[#E8692A]/[0.04] px-4 py-2">
+                    <span className="text-[13px] font-medium text-[#E8692A]/70">
+                      {card.highlight}
+                    </span>
+                  </div>
+                </div>
+              </GlowCard>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Link to partnership page */}
         <motion.div

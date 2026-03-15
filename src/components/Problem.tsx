@@ -29,10 +29,27 @@ const painPoints = [
   },
 ];
 
+const stagger = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 30 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
 export default function Problem() {
   return (
     <section className="relative py-32" id="solutions">
-      {/* Section separator */}
       <div className="absolute top-0 left-0 right-0 glow-line" />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -40,6 +57,7 @@ export default function Problem() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ ease: [0.22, 1, 0.36, 1] }}
           className="mb-20"
         >
           <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#E8692A]">
@@ -53,23 +71,22 @@ export default function Problem() {
           </p>
         </motion.div>
 
-        <div className="space-y-0">
-          {painPoints.map((point, i) => (
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          {painPoints.map((point) => (
             <motion.div
               key={point.number}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
+              variants={item}
               className="group border-b border-white/[0.04] py-12 first:border-t"
             >
               <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
-                {/* Number */}
                 <span className="text-[13px] font-medium text-white/15">
                   {point.number}
                 </span>
-
-                {/* Content */}
                 <div className="flex-1">
                   <h3 className="text-2xl font-semibold text-white transition-colors group-hover:text-[#E8692A] md:text-3xl">
                     {point.title}
@@ -78,8 +95,6 @@ export default function Problem() {
                     {point.description}
                   </p>
                 </div>
-
-                {/* Stat */}
                 <div className="shrink-0 lg:text-right">
                   <div className="text-4xl font-bold text-gradient-orange">
                     {point.stat}
@@ -91,7 +106,7 @@ export default function Problem() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

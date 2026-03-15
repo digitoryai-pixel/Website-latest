@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import MagneticButton from "./MagneticButton";
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,7 +58,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="mb-8 flex items-center justify-center gap-3"
           >
             <div className="h-px w-8 bg-[#E8692A]/50" />
@@ -67,11 +68,11 @@ export default function Hero() {
             <div className="h-px w-8 bg-[#E8692A]/50" />
           </motion.div>
 
-          {/* Main headline - THE DREAM, not the product */}
+          {/* Main headline */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white"
           >
             Imagine leaving your
@@ -96,7 +97,7 @@ export default function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/40 md:text-xl"
           >
             Digitory unifies your entire restaurant operation — orders, kitchen,
@@ -104,26 +105,17 @@ export default function Hero() {
             business, not the chaos.
           </motion.p>
 
-          {/* CTAs */}
+          {/* Magnetic CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
+            transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
-            <a
-              href="#demo"
-              className="group relative overflow-hidden rounded-full bg-[#E8692A] px-10 py-4 text-[15px] font-semibold text-white transition-all duration-500 hover:shadow-2xl hover:shadow-[#E8692A]/30"
-            >
-              <span className="relative z-10">
-                Get Your Operations Audit
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-[#E8692A] to-[#F28C5A] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            </a>
-            <a
-              href="#how-it-works"
-              className="group flex items-center gap-2 rounded-full border border-white/10 px-10 py-4 text-[15px] font-medium text-white/60 transition-all duration-300 hover:border-white/20 hover:text-white"
-            >
+            <MagneticButton href="#demo" variant="primary">
+              Get Your Operations Audit
+            </MagneticButton>
+            <MagneticButton href="#how-it-works" variant="secondary">
               See How It Works
               <svg
                 className="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -138,14 +130,14 @@ export default function Hero() {
                   d="M17 8l4 4m0 0l-4 4m4-4H3"
                 />
               </svg>
-            </a>
+            </MagneticButton>
           </motion.div>
 
           {/* Trust line */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.2 }}
+            transition={{ delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
             className="mt-16 flex items-center justify-center gap-6"
           >
             <span className="text-[13px] text-white/25">

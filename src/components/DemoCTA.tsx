@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import MagneticButton from "./MagneticButton";
 
 export default function DemoCTA() {
   return (
@@ -12,6 +13,7 @@ export default function DemoCTA() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ ease: [0.22, 1, 0.36, 1] }}
           className="relative overflow-hidden rounded-3xl border border-white/[0.06] bg-gradient-to-br from-[#E8692A]/10 via-[#0a0f1a] to-[#1E2D4F]/20 p-12 md:p-20"
         >
           {/* Background effects */}
@@ -33,17 +35,10 @@ export default function DemoCTA() {
             </p>
 
             <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
-              <a
-                href="#"
-                className="group relative overflow-hidden rounded-full bg-[#E8692A] px-10 py-4 text-[15px] font-semibold text-white transition-all duration-500 hover:shadow-2xl hover:shadow-[#E8692A]/30"
-              >
-                <span className="relative z-10">Book a Demo</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-[#E8692A] to-[#F28C5A] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              </a>
-              <a
-                href="#"
-                className="group flex items-center justify-center gap-2 rounded-full border border-white/10 px-10 py-4 text-[15px] font-medium text-white/60 transition-all duration-300 hover:border-white/20 hover:text-white"
-              >
+              <MagneticButton href="#" variant="primary">
+                Book a Demo
+              </MagneticButton>
+              <MagneticButton href="#" variant="secondary">
                 Talk to Our Team
                 <svg
                   className="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -58,7 +53,7 @@ export default function DemoCTA() {
                     d="M17 8l4 4m0 0l-4 4m4-4H3"
                   />
                 </svg>
-              </a>
+              </MagneticButton>
             </div>
 
             {/* Trust note */}
