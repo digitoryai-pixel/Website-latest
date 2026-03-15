@@ -1,59 +1,67 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 
-const logos = [
-  "BygBrewski",
-  "Toit",
-  "Pumphouse",
-  "Bier Library",
+function AnimatedNumber({ target, suffix = "" }: { target: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    const duration = 2000;
+    const steps = 60;
+    const increment = target / steps;
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        setCount(target);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(current));
+      }
+    }, duration / steps);
+    return () => clearInterval(timer);
+  }, [isInView, target]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {count.toLocaleString("en-IN")}
+      {suffix}
+    </span>
+  );
+}
+
+const stats = [
+  { number: 1800000, suffix: "+", label: "Diners served monthly" },
+  { number: 50, suffix: "+", label: "Restaurant outlets" },
+  { number: 99.9, suffix: "%", label: "System uptime" },
+  { number: 4, suffix: "+", label: "Years of operations" },
 ];
 
 export default function SocialProof() {
   return (
-    <section className="border-y border-gray-100 bg-white py-12">
+    <section className="relative border-y border-white/[0.04] py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <p className="mb-8 text-sm font-medium uppercase tracking-wider text-gray-400">
-            Trusted by some of the busiest restaurants and breweries
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
-            {logos.map((logo, i) => (
-              <motion.div
-                key={logo}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex items-center"
-              >
-                <div className="rounded-lg bg-gray-50 px-6 py-3 transition-colors hover:bg-gray-100">
-                  <span className="text-lg font-bold text-gray-400 transition-colors hover:text-[#1a1a2e]">
-                    {logo}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="mt-8 text-sm text-gray-400"
-          >
-            <span className="font-semibold text-[#1a1a2e]">18,00,000+</span>{" "}
-            diners interact with restaurants powered by Digitory
-          </motion.p>
-        </motion.div>
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+          {stats.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="text-center"
+            >
+              <div className="text-3xl font-bold text-white md:text-4xl">
+                <AnimatedNumber target={stat.number} suffix={stat.suffix} />
+              </div>
+              <p className="mt-2 text-[13px] text-white/30">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

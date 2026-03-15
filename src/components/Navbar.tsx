@@ -3,13 +3,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Logo from "./Logo";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -17,83 +18,87 @@ export default function Navbar() {
   const navLinks = [
     { label: "Solutions", href: "#solutions" },
     { label: "How It Works", href: "#how-it-works" },
-    { label: "Restaurants", href: "#restaurants" },
+    { label: "Results", href: "#results" },
     { label: "About", href: "#about" },
-    { label: "Insights", href: "#insights" },
   ];
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm"
+          ? "glass shadow-lg shadow-black/20"
           : "bg-transparent"
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex items-center">
-              <span className="text-2xl font-bold tracking-tight text-[#1a1a2e]">
-                Digitory
-              </span>
-              <span className="ml-1 h-2 w-2 rounded-full bg-[#e94560]"></span>
-            </div>
+          <Link href="/">
+            <Logo variant="mono-white" size={28} />
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden items-center gap-8 lg:flex">
-            {navLinks.map((link) => (
-              <a
+          <div className="hidden items-center gap-10 lg:flex">
+            {navLinks.map((link, i) => (
+              <motion.a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-gray-600 transition-colors hover:text-[#1a1a2e]"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.05 }}
+                className="relative text-[13px] font-medium uppercase tracking-[0.15em] text-white/50 transition-colors duration-300 hover:text-white"
               >
                 {link.label}
-              </a>
+              </motion.a>
             ))}
           </div>
 
           {/* CTAs */}
-          <div className="hidden items-center gap-3 lg:flex">
-            <a
+          <div className="hidden items-center gap-4 lg:flex">
+            <motion.a
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
               href="#demo"
-              className="text-sm font-medium text-gray-600 transition-colors hover:text-[#1a1a2e]"
+              className="text-[13px] font-medium uppercase tracking-[0.1em] text-white/50 transition-colors hover:text-white"
             >
-              See the System
-            </a>
-            <a
+              See System
+            </motion.a>
+            <motion.a
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.7 }}
               href="#demo"
-              className="rounded-full bg-[#1a1a2e] px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-[#16213e] hover:shadow-lg"
+              className="group relative overflow-hidden rounded-full bg-[#E8692A] px-6 py-2.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#E8692A]/30"
             >
-              Book a Consultation
-            </a>
+              <span className="relative z-10">Book Consultation</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#E8692A] to-[#F28C5A] opacity-0 transition-opacity group-hover:opacity-100" />
+            </motion.a>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden"
+            className="relative z-50 flex h-10 w-10 items-center justify-center lg:hidden"
             aria-label="Toggle menu"
           >
             <div className="flex flex-col gap-1.5">
               <span
-                className={`h-0.5 w-6 bg-[#1a1a2e] transition-all ${
-                  mobileOpen ? "translate-y-2 rotate-45" : ""
+                className={`h-[1.5px] w-6 bg-white transition-all duration-300 ${
+                  mobileOpen ? "translate-y-[5px] rotate-45" : ""
                 }`}
               />
               <span
-                className={`h-0.5 w-6 bg-[#1a1a2e] transition-all ${
+                className={`h-[1.5px] w-6 bg-white transition-all duration-300 ${
                   mobileOpen ? "opacity-0" : ""
                 }`}
               />
               <span
-                className={`h-0.5 w-6 bg-[#1a1a2e] transition-all ${
-                  mobileOpen ? "-translate-y-2 -rotate-45" : ""
+                className={`h-[1.5px] w-6 bg-white transition-all duration-300 ${
+                  mobileOpen ? "-translate-y-[5px] -rotate-45" : ""
                 }`}
               />
             </div>
@@ -106,29 +111,35 @@ export default function Navbar() {
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
+            animate={{ opacity: 1, height: "100vh" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden bg-white lg:hidden"
+            transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#0a0f1a] lg:hidden"
           >
-            <div className="flex flex-col gap-4 px-6 py-6">
-              {navLinks.map((link) => (
-                <a
+            <div className="flex flex-col items-center gap-8">
+              {navLinks.map((link, i) => (
+                <motion.a
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="text-base font-medium text-gray-700 transition-colors hover:text-[#1a1a2e]"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 + i * 0.05 }}
+                  className="text-2xl font-light tracking-wide text-white/80 hover:text-[#E8692A]"
                 >
                   {link.label}
-                </a>
+                </motion.a>
               ))}
-              <div className="mt-4 flex flex-col gap-3">
-                <a
-                  href="#demo"
-                  className="rounded-full bg-[#1a1a2e] px-6 py-3 text-center text-sm font-medium text-white"
-                >
-                  Book a Consultation
-                </a>
-              </div>
+              <motion.a
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                href="#demo"
+                onClick={() => setMobileOpen(false)}
+                className="mt-4 rounded-full bg-[#E8692A] px-8 py-3 text-base font-semibold text-white"
+              >
+                Book Consultation
+              </motion.a>
             </div>
           </motion.div>
         )}

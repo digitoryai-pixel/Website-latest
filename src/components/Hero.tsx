@@ -1,145 +1,190 @@
 "use client";
 
-import { motion } from "framer-motion";
-
-const workflowSteps = [
-  { label: "Customer Order", icon: "📋" },
-  { label: "Kitchen Display", icon: "🍳" },
-  { label: "Inventory Deduction", icon: "📦" },
-  { label: "Live Reporting", icon: "📊" },
-  { label: "Owner Dashboard", icon: "🎯" },
-];
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 export default function Hero() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#fafbff] via-white to-[#f0f4ff] pt-20">
-      {/* Background decoration */}
+    <section
+      ref={ref}
+      className="relative flex min-h-screen items-center justify-center overflow-hidden"
+    >
+      {/* Background effects */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-[#e94560]/5 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-[#1a1a2e]/5 blur-3xl" />
+        {/* Radial gradient */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,105,42,0.08)_0%,transparent_70%)]" />
+        {/* Grid pattern */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundSize: "60px 60px",
+          }}
+        />
+        {/* Floating orbs */}
+        <motion.div
+          animate={{ y: [0, -30, 0], x: [0, 15, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-[15%] top-[20%] h-[300px] w-[300px] rounded-full bg-[#E8692A]/5 blur-[100px]"
+        />
+        <motion.div
+          animate={{ y: [0, 20, 0], x: [0, -20, 0] }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+          className="absolute bottom-[20%] left-[10%] h-[200px] w-[200px] rounded-full bg-[#1E2D4F]/50 blur-[80px]"
+        />
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-16 px-6 py-20 lg:flex-row lg:gap-12 lg:px-8 lg:py-32">
-        {/* Left Content */}
-        <div className="flex-1 text-center lg:text-left">
+      <motion.div
+        style={{ y, opacity }}
+        className="relative z-10 mx-auto max-w-7xl px-6 py-32 lg:px-8"
+      >
+        <div className="mx-auto max-w-4xl text-center">
+          {/* Eyebrow */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="mb-8 flex items-center justify-center gap-3"
           >
-            <span className="mb-6 inline-block rounded-full bg-[#1a1a2e]/5 px-4 py-1.5 text-sm font-medium text-[#1a1a2e]">
-              Restaurant Operating System
+            <div className="h-px w-8 bg-[#E8692A]/50" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#E8692A]">
+              The Restaurant Operating System
             </span>
+            <div className="h-px w-8 bg-[#E8692A]/50" />
           </motion.div>
 
+          {/* Main headline - THE DREAM, not the product */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-4xl font-bold leading-tight tracking-tight text-[#1a1a2e] md:text-5xl lg:text-6xl"
+            transition={{ duration: 1, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
+            className="text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white"
           >
-            Running a restaurant shouldn&apos;t feel like{" "}
-            <span className="relative">
-              <span className="relative z-10">fighting fires</span>
-              <span className="absolute bottom-2 left-0 -z-0 h-3 w-full bg-[#e94560]/20" />
-            </span>{" "}
-            all day.
+            Imagine leaving your
+            <br />
+            restaurant at{" "}
+            <span className="relative inline-block">
+              <span className="text-gradient-orange">7 pm</span>
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.8, delay: 1.2 }}
+                className="absolute -bottom-1 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-[#E8692A] to-transparent"
+              />
+            </span>
+            <br />
+            <span className="text-white/40">
+              knowing everything runs perfectly.
+            </span>
           </motion.h1>
 
+          {/* Sub text */}
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-6 max-w-xl text-lg leading-relaxed text-gray-600 lg:text-xl"
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/40 md:text-xl"
           >
-            Digitory partners with restaurants to simplify operations, remove
-            chaos, and give owners complete control — through a unified
-            operating system built for modern hospitality.
+            Digitory unifies your entire restaurant operation — orders, kitchen,
+            inventory, insights — into one intelligent system. So you run the
+            business, not the chaos.
           </motion.p>
 
+          {/* CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start"
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
             <a
               href="#demo"
-              className="group rounded-full bg-[#1a1a2e] px-8 py-4 text-center text-base font-semibold text-white transition-all hover:bg-[#16213e] hover:shadow-xl hover:shadow-[#1a1a2e]/20"
+              className="group relative overflow-hidden rounded-full bg-[#E8692A] px-10 py-4 text-[15px] font-semibold text-white transition-all duration-500 hover:shadow-2xl hover:shadow-[#E8692A]/30"
             >
-              Book an Operations Consultation
-              <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
-                →
+              <span className="relative z-10">
+                Get Your Operations Audit
               </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#E8692A] to-[#F28C5A] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
             </a>
             <a
               href="#how-it-works"
-              className="rounded-full border-2 border-[#1a1a2e]/10 px-8 py-4 text-center text-base font-semibold text-[#1a1a2e] transition-all hover:border-[#1a1a2e]/30 hover:bg-[#1a1a2e]/5"
+              className="group flex items-center gap-2 rounded-full border border-white/10 px-10 py-4 text-[15px] font-medium text-white/60 transition-all duration-300 hover:border-white/20 hover:text-white"
             >
-              See How Digitory Works
+              See How It Works
+              <svg
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
             </a>
           </motion.div>
+
+          {/* Trust line */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.2 }}
+            className="mt-16 flex items-center justify-center gap-6"
+          >
+            <span className="text-[13px] text-white/25">
+              Powering operations for
+            </span>
+            <div className="flex gap-6">
+              {["BygBrewski", "Toit", "Pumphouse", "Bier Library"].map(
+                (name) => (
+                  <span
+                    key={name}
+                    className="text-[13px] font-semibold text-white/20 transition-colors hover:text-white/50"
+                  >
+                    {name}
+                  </span>
+                )
+              )}
+            </div>
+          </motion.div>
         </div>
+      </motion.div>
 
-        {/* Right - Animated Workflow */}
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
+      >
         <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="relative flex-1"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="flex flex-col items-center gap-2"
         >
-          <div className="relative mx-auto max-w-md">
-            {/* Central hub */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-              <motion.div
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="flex h-28 w-28 items-center justify-center rounded-3xl bg-gradient-to-br from-[#1a1a2e] to-[#16213e] shadow-2xl shadow-[#1a1a2e]/30"
-              >
-                <span className="text-lg font-bold text-white">Digitory</span>
-              </motion.div>
-            </div>
-
-            {/* Workflow steps */}
-            <div className="flex flex-col items-center gap-3 py-8">
-              {workflowSteps.map((step, i) => (
-                <motion.div
-                  key={step.label}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.6 + i * 0.15 }}
-                  className="group relative"
-                >
-                  <div className="flex items-center gap-4 rounded-2xl bg-white px-6 py-4 shadow-lg shadow-gray-200/50 transition-all hover:shadow-xl">
-                    <span className="text-2xl">{step.icon}</span>
-                    <span className="text-sm font-semibold text-[#1a1a2e]">
-                      {step.label}
-                    </span>
-                    <motion.div
-                      animate={{ opacity: [0.3, 1, 0.3] }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        delay: i * 0.3,
-                      }}
-                      className="ml-auto h-2 w-2 rounded-full bg-green-400"
-                    />
-                  </div>
-                  {/* Connector line */}
-                  {i < workflowSteps.length - 1 && (
-                    <motion.div
-                      initial={{ scaleY: 0 }}
-                      animate={{ scaleY: 1 }}
-                      transition={{ delay: 0.8 + i * 0.15 }}
-                      className="mx-auto h-3 w-0.5 bg-gradient-to-b from-[#1a1a2e]/30 to-transparent"
-                    />
-                  )}
-                </motion.div>
-              ))}
-            </div>
-          </div>
+          <span className="text-[10px] uppercase tracking-[0.3em] text-white/20">
+            Scroll
+          </span>
+          <div className="h-8 w-[1px] bg-gradient-to-b from-white/20 to-transparent" />
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }
